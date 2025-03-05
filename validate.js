@@ -1,18 +1,19 @@
 function checkSID() {
   let sid = (document.getElementById("sid").value).trim();
-  if (sid.length == 10) {
-    return true;
-  } else {
+  if (sid.length == 10 || isNaN(sid)) {
     return false;
+  } else {
+    return true;
   }
 }
 
 function checkCandiNo() {
   let candi = (document.getElementById("candi").value).trim();
-  if (isNaN(candi) || candi < 1) {
-    return false;
+  let num = Number(candi);
+  if (isNaN(num) && num >= 1 && num <= 10 ) {
+	return true;
   } else {
-    return true;
+	return false;
   }
 }
 
