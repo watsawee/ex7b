@@ -1,6 +1,6 @@
 function checkSID() {
   let sid = (document.getElementById("sid").value).trim();
-  if (sid.length == 10) {
+  if (/^\d{10}$/.test(sid)) {
     return true;
   } else {
     return false;
@@ -9,7 +9,7 @@ function checkSID() {
 
 function checkCandiNo() {
   let candi = (document.getElementById("candi").value).trim();
-  if (isNaN(candi) || candi < 1) {
+  if (isNaN(candi) || candi < 1 || candi > 10) {
     return false;
   } else {
     return true;
@@ -18,7 +18,7 @@ function checkCandiNo() {
 
 function validateForm(){
 	if(!checkSID()){
-	  alert("Invalid value for Student ID!");
+	  alert("Student ID! :กรุงณากรอกตัวเลข 10 ตัวเท่านั้น ");
 	  document.getElementById("sid").focus();
 	  return false;
 	}else{
