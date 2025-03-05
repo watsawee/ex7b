@@ -1,10 +1,9 @@
 function checkSID() {
   let sid = (document.getElementById("sid").value).trim();
-  if (sid.length == 10) {
-    return true;
-  } else {
+  if (!/^\d{10}$/.test(sid)) {
     return false;
   }
+  return true;
 }
 
 function checkCandiNo() {
@@ -18,7 +17,7 @@ function checkCandiNo() {
 
 function validateForm(){
 	if(!checkSID()){
-	  alert("Invalid value for Student ID!");
+		alert("Invalid Student ID! กรุณากรอกตัวเลข 10 หลัก (0-9 เท่านั้น)");
 	  document.getElementById("sid").focus();
 	  return false;
 	}else{
