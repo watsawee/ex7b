@@ -9,10 +9,10 @@ function checkSID() {
 
 function checkCandiNo() {
   let candi = (document.getElementById("candi").value).trim();
-  if (isNaN(candi) || candi < 1) {
-    return false;
-  } else {
+  if (/^[1-9]$|^10$/.test(candi)) {
     return true;
+  } else {
+    return false;
   }
 }
 
