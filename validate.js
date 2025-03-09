@@ -6,13 +6,12 @@ function checkSID() {
 }
 
 function checkCandiNo() {
-  let candi = (document.getElementById("candi").value).trim();
-  if (isNaN(candi) || candi < 1) {
-    return false;
-  } else {
-    return true;
+	let candi = document.getElementById("candi").value.trim();
+	if (!isNum(candi) || candi < 1 || candi > 10) {
+	  return true;
+	}
+	return false;
   }
-}
 
 function validateForm(){
 	if(!checkSID()){
@@ -20,13 +19,13 @@ function validateForm(){
 	  document.getElementById("sid").focus();
 	  return false;
 	}else{
-		if(!checkCandiNo()){
-		  alert("Invalid value for Candidate No!!");
-		  document.getElementById("candi").focus();
-		  return false;
-		}else{
-			alert("Your input data passes validation!!");
-			return true;
-		}
+		if(checkCandiNo()){
+			alert("Invalid value for candidate No!!");
+			document.getElementById("candi").focus();
+			return false;
+		  }else{
+			  alert("Your input data passes validation!!");
+			  return true;
+		  }
 	}
 }
