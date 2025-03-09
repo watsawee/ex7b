@@ -1,15 +1,15 @@
 function checkSID() {
-  let sid = (document.getElementById("sid").value).trim();
-  if (sid.length == 10) {
-    return true;
-  } else {
-    return false;
-  }
+	let sid = (document.getElementById("sid").value).trim();
+	if (sid.length === 10 && /^[0-9]{10}$/.test(sid)) {
+		return true;
+	} else {
+		return false;
+	}
 }
 
 function checkCandiNo() {
-  let candi = (document.getElementById("candi").value).trim();
-  if (isNaN(candi) || candi < 1) {
+  let candi = (document.getElementById("candii").value).trim();
+  if (isNaN(candi) || candi < 1 || candi > 10  ) {
     return false;
   } else {
     return true;
@@ -27,7 +27,7 @@ function validateForm(){
 		  document.getElementById("candi").focus();
 		  return false;
 		}else{
-			alert("Your input data passes validation!!");
+			alert("Your input data passes validation!!!");
 			return true;
 		}
 	}
