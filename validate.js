@@ -1,19 +1,13 @@
 function checkSID() {
   let sid = (document.getElementById("sid").value).trim();
-  if (sid.length == 10) {
-    return true;
-  } else {
-    return false;
-  }
+  const regex = /^[0-9]{10}$/;
+  return regex.test(sid);
 }
 
 function checkCandiNo() {
   let candi = (document.getElementById("candi").value).trim();
-  if (isNaN(candi) || candi < 1) {
-    return false;
-  } else {
-    return true;
-  }
+  const regex = /^(10|[1-9])$/;
+  return regex.test(candi);
 }
 
 function validateForm(){
