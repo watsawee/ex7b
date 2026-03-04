@@ -1,6 +1,9 @@
 function checkSID() {
   let sid = (document.getElementById("sid").value).trim();
-  if (sid.length == 10) {
+  
+  let pattern = /^[0-9]{10}$/;
+
+  if (pattern.test(sid)) {
     return true;
   } else {
     return false;
@@ -9,12 +12,20 @@ function checkSID() {
 
 function checkCandiNo() {
   let candi = (document.getElementById("candi").value).trim();
-  if (isNaN(candi) || candi < 1) {
+
+  if (isNaN(candi)) {
     return false;
-  } else {
+  } 
+  
+ let num = parseInt(candi);
+ 
+ if (!Number.isInteger(num) || num < 1 || num > 10) {
+	return false
+ 	}
+	
     return true;
   }
-}
+
 
 function validateForm(){
 	if(!checkSID()){
