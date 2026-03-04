@@ -1,15 +1,15 @@
 function checkSID() {
   let sid = (document.getElementById("sid").value).trim();
-  if (sid.length == 10) {
-    return true;
-  } else {
+   if (!/^[0-9]{10}$/.test(sid)) {
     return false;
+  } else {
+    return true;
   }
 }
 
 function checkCandiNo() {
   let candi = (document.getElementById("candi").value).trim();
-  if (isNaN(candi) || candi < 1) {
+   if (!/^[0-9]+$/.test(candi) || candi < 1 || candi > 10) {
     return false;
   } else {
     return true;
