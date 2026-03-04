@@ -6,11 +6,8 @@ function checkSID() {
 
 function checkCandiNo() {
   let candi = (document.getElementById("candi").value).trim();
-  if (isNaN(candi) || candi < 1) {
-    return false;
-  } else {
-    return true;
-  }
+  const regex = /^(10|[1-9])$/;
+  return regex.test(candi);
 }
 
 function validateForm(){
