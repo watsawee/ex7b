@@ -9,7 +9,7 @@ function checkSID() {
 
 function checkCandiNo() {
   let candi = (document.getElementById("candi").value).trim();
-  if (isNaN(candi) || candi < 1) {
+  if (!/^\d+$/.test(candi) || candi < 1) {
     return false;
   } else {
     return true;
