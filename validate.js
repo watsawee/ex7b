@@ -1,6 +1,7 @@
 function checkSID() {
   let sid = (document.getElementById("sid").value).trim();
-  if (sid.length == 10) {
+  var number = /^[0-9]+$/;
+  if (sid.length == 10 && sid.match(number)){
     return true;
   } else {
     return false;
