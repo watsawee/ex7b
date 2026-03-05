@@ -1,6 +1,7 @@
 function checkSID() {
   let sid = (document.getElementById("sid").value).trim();
-  if (sid.length == 10) {
+ 
+  if (sid.length === 10 && /^[0-9]+$/.test(sid)) {
     return true;
   } else {
     return false;
@@ -9,13 +10,14 @@ function checkSID() {
 
 function checkCandiNo() {
   let candi = (document.getElementById("candi").value).trim();
-  if (isNaN(candi) || candi < 1) {
-    return false;
-  } else {
+  let candiNum = parseInt(candi);
+
+  if (!isNaN(candiNum) && candiNum >= 1 && candiNum <= 10) {
     return true;
+  } else {
+    return false;
   }
 }
-
 function validateForm(){
 	if(!checkSID()){
 	  alert("Invalid value for Student ID!");
