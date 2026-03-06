@@ -1,6 +1,10 @@
 function checkSID() {
   let sid = (document.getElementById("sid").value).trim();
-  if (sid.length == 10) {
+
+  // ต้องเป็นตัวเลข 10 หลัก
+  let pattern = /^[0-9]{10}$/;
+
+  if (pattern.test(sid)) {
     return true;
   } else {
     return false;
@@ -9,6 +13,7 @@ function checkSID() {
 
 function checkCandiNo() {
   let candi = (document.getElementById("candi").value).trim();
+
   if (isNaN(candi) || candi < 1) {
     return false;
   } else {
