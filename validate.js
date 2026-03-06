@@ -7,9 +7,9 @@ function checkSID() {
   }
 }
 
-function checkCandiNo() {
-  let candi = (document.getElementById("candi").value).trim();
-  if (isNaN(candi) || candi < 1) {
+function checkCandiNo(){
+  let candi = document.getElementById("candi").value.trim();
+  if (isNaN(candi) || candi < 1 || candi > 2){
     return false;
   } else {
     return true;
