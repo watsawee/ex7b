@@ -14,7 +14,8 @@ function checkSID() {
 function checkCandiNo() {
   let candi = (document.getElementById("candi").value).trim();
 
-  if (isNaN(candi) || candi < 1) {
+  // ต้องเป็นตัวเลข และอยู่ระหว่าง 1 - 10
+  if (isNaN(candi) || candi < 1 || candi > 10) {
     return false;
   } else {
     return true;
