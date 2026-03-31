@@ -1,6 +1,7 @@
 function checkSID() {
   let sid = (document.getElementById("sid").value).trim();
-  if (sid.length == 10) {
+  var num = /^[0-9]+$/;
+  if (sid.length == 10 && sid.match(num)) {
     return true;
   } else {
     return false;
@@ -9,10 +10,12 @@ function checkSID() {
 
 function checkCandiNo() {
   let candi = (document.getElementById("candi").value).trim();
-  if (isNaN(candi) || candi < 1) {
+  if (isNaN(candi)) {
     return false;
-  } else {
+  } else if(candi >= 1 && candi <= 10){
     return true;
+  } else{
+	return false;
   }
 }
 
