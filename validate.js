@@ -1,6 +1,7 @@
 function checkSID() {
   let sid = (document.getElementById("sid").value).trim();
-  if (sid.length == 10) {
+  // ตรวจสอบความยาว 10 หลัก และใช้ Regular Expression เช็คว่าเป็นตัวเลข 0-9 เท่านั้น
+  if (sid.length == 10 && /^[0-9]+$/.test(sid)) {
     return true;
   } else {
     return false;
@@ -9,7 +10,8 @@ function checkSID() {
 
 function checkCandiNo() {
   let candi = (document.getElementById("candi").value).trim();
-  if (isNaN(candi) || candi < 1) {
+  // เช็คว่าไม่ใช่ตัวเลข หรือ ค่าน้อยกว่า 1 หรือ ค่ามากกว่า 10
+  if (isNaN(candi) || candi < 1 || candi > 10) {
     return false;
   } else {
     return true;
